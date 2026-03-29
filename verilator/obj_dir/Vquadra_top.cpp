@@ -31,7 +31,7 @@ void Vquadra_top::eval_step() {
             Verilated::debug(1);
             __Vchange = _change_request(vlSymsp);
             Verilated::debug(__Vsaved_debug);
-            VL_FATAL_MT("/home/user/verilator/../rtl-model/quadra_top.sv", 3, "",
+            VL_FATAL_MT("/home/user/Intel_Tasks/verilator/../rtl-model/quadra_top.sv", 3, "",
                 "Verilated model didn't converge\n"
                 "- See DIDNOTCONVERGE in the Verilator manual");
         } else {
@@ -57,7 +57,7 @@ void Vquadra_top::_eval_initial_loop(Vquadra_top__Syms* __restrict vlSymsp) {
             Verilated::debug(1);
             __Vchange = _change_request(vlSymsp);
             Verilated::debug(__Vsaved_debug);
-            VL_FATAL_MT("/home/user/verilator/../rtl-model/quadra_top.sv", 3, "",
+            VL_FATAL_MT("/home/user/Intel_Tasks/verilator/../rtl-model/quadra_top.sv", 3, "",
                 "Verilated model didn't DC converge\n"
                 "- See DIDNOTCONVERGE in the Verilator manual");
         } else {
@@ -72,48 +72,47 @@ VL_INLINE_OPT void Vquadra_top::_sequent__TOP__1(Vquadra_top__Syms* __restrict v
     // Body
     vlTOPp->quadra_top__DOT__x2_q = (0x1ffffU & vlTOPp->x);
     if (vlTOPp->rst_b) {
-        vlTOPp->y = (0xffffffU & (((IData)((0x7fffffffffffULL 
-                                            & (VL_EXTENDS_QI(47,24, vlTOPp->quadra_top__DOT__a_lut) 
-                                               << 1U))) 
-                                   + (IData)((0x7fffffffffffULL 
-                                              & VL_SHIFTRS_QQI(47,47,32, 
-                                                               (0x7fffffffffffULL 
-                                                                & VL_EXTENDS_QQ(47,36, 
-                                                                                (0xfffffffffULL 
-                                                                                & VL_MULS_QQQ(36,36,36, 
+        vlTOPp->y = (0x1ffffffU & ((IData)(0x28U) + 
+                                   (((VL_EXTENDS_II(25,24, vlTOPp->quadra_top__DOT__a_lut) 
+                                      << 1U) + (IData)(
+                                                       (0xfffffffffULL 
+                                                        & VL_SHIFTRS_QQI(36,36,32, 
+                                                                         (0xfffffffffULL 
+                                                                          & VL_MULS_QQQ(36,36,36, 
                                                                                 (0xfffffffffULL 
                                                                                 & VL_EXTENDS_QI(36,19, vlTOPp->quadra_top__DOT__b_lut)), 
                                                                                 (0xfffffffffULL 
                                                                                 & VL_EXTENDS_QI(36,18, 
                                                                                 (0x1ffffU 
-                                                                                & vlTOPp->x))))))), 0xaU)))) 
-                                  + (IData)((0x7fffffffffffULL 
-                                             & VL_SHIFTRS_QQI(47,47,32, 
-                                                              (0x7fffffffffffULL 
-                                                               & VL_MULS_QQQ(47,47,47, 
-                                                                             (0x7fffffffffffULL 
-                                                                              & VL_EXTENDS_QI(47,13, (IData)(vlTOPp->quadra_top__DOT__c_lut))), 
-                                                                             (0x7fffffffffffULL 
-                                                                              & VL_EXTENDS_QQ(47,35, 
+                                                                                & vlTOPp->x))))), 0x10U)))) 
+                                    + (IData)((0x7fffffffffffULL 
+                                               & VL_SHIFTRS_QQI(47,47,32, 
+                                                                (0x7fffffffffffULL 
+                                                                 & VL_MULS_QQQ(47,47,47, 
+                                                                               (0x7fffffffffffULL 
+                                                                                & VL_EXTENDS_QI(47,13, (IData)(vlTOPp->quadra_top__DOT__c_lut))), 
+                                                                               (0x7fffffffffffULL 
+                                                                                & VL_EXTENDS_QQ(47,35, 
                                                                                 (0x3ffffffffULL 
                                                                                 & ((QData)((IData)(
                                                                                 (0x1ffffU 
                                                                                 & vlTOPp->x))) 
                                                                                 * (QData)((IData)(
                                                                                 (0x1ffffU 
-                                                                                & vlTOPp->x))))))))), 0x16U)))));
+                                                                                & vlTOPp->x))))))))), 0x22U))))));
         vlTOPp->quadra_top__DOT__dv_p2 = ((IData)(vlTOPp->quadra_top__DOT__dv_p1) 
                                           & 1U);
         vlTOPp->quadra_top__DOT__dv_p1 = ((IData)(vlTOPp->quadra_top__DOT__dv_p0) 
+                                          & 1U);
+        vlTOPp->quadra_top__DOT__dv_p0 = ((IData)(vlTOPp->x_dv) 
                                           & 1U);
     } else {
         vlTOPp->y = 0U;
         vlTOPp->quadra_top__DOT__dv_p2 = 0U;
         vlTOPp->quadra_top__DOT__dv_p1 = 0U;
+        vlTOPp->quadra_top__DOT__dv_p0 = 0U;
     }
-    vlTOPp->y_dv = vlTOPp->quadra_top__DOT__dv_p1;
-    vlTOPp->quadra_top__DOT__dv_p0 = ((IData)(vlTOPp->rst_b) 
-                                      & (IData)(vlTOPp->x_dv));
+    vlTOPp->y_dv = vlTOPp->quadra_top__DOT__dv_p0;
 }
 
 VL_INLINE_OPT void Vquadra_top::_combo__TOP__3(Vquadra_top__Syms* __restrict vlSymsp) {

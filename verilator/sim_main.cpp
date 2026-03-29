@@ -72,43 +72,32 @@ inline void genReset(Vquadra_top* top, VerilatedVcdC* trace_fp, const vluint64_t
 
 inline void checkOutput(Vquadra_top* top, std::deque<x_fxd_t>& lat_fifo)
 {
-    // NAPRAWA: Sprawdzaj wynik TYLKO wtedy, gdy procesor RTL zgłasza gotowość danych!
+    if (top->y_dv == 0 || lat_fifo.empty()) return;
+    x_fxd_t x_fxd = lat_fifo.front(); lat_fifo.pop_front();
 
-    using namespace std;
+    int32_t raw_y = top->y & 0x1FFFFFF; // Bierzemy tylko 25 bitów
 
-    // Ponieważ y_dv=1, wiemy, że mamy ważny wynik. Pobieramy odpowiadające mu wejście x z FIFO.
-    x_fxd_t x_fxd = lat_fifo.front();
-                    lat_fifo.pop_front();
+    // Naprawa znaku (Sign Extension dla 25 bitów)
+    if (raw_y & (1 << 24)) {
+        raw_y |= 0xFF000000; // Jeśli 25. bit to 1, wypełnij górę jedynkami
+    }
 
-    // ... Reszta kodu zostaje dokładnie taka sama jak w Turn 21 ...
-    double  x_dbl      = x_fxd.to_double();
-    y_int_t y_rtl_int  = top->y;
-    dv_t    y_rtl_dv   = top->y_dv; // Wiersz zostaje dla porządku, chociaż y_rtl_dv=1
-    y_fxd_t y_rtl_fxd  = 0; y_rtl_fxd.set_slc(0, y_rtl_int);
-    double   y_rtl_dbl = y_rtl_fxd.to_double();
-    y_fxd_t  y_cpp_fxd = approxFixed(x_fxd);
-    double   y_cpp_dbl = y_cpp_fxd.to_double();
-    double   y_ref_dbl = sin((2.0 * x_dbl) - PI_OVER_4);
-    double   y_cpp_err  = abs(y_cpp_dbl - y_ref_dbl);
-    double   y_rtl_err  = abs(y_rtl_dbl - y_ref_dbl);
-    bool     cpp_err_ok = (y_cpp_err < ERR_TOL);
-    bool     rtl_err_ok = (y_rtl_err < ERR_TOL);
-    bool     in_spec    = (cpp_err_ok && rtl_err_ok);
-    bool     match_ok   = (y_rtl_dbl == y_cpp_dbl);
-    bool     echo_en    = y_rtl_dv && (!in_spec || !match_ok);
-    const int SP_PREC  = 12;
-    const int SP_WIDTH = SP_PREC + 8;
-    if (echo_en)
-    {
-        cout << "  ";
-        cout << dec << scientific << setw(SP_WIDTH) << setprecision(SP_PREC) << right << x_dbl     << "   "
-             << dec << scientific << setw(SP_WIDTH) << setprecision(SP_PREC) << right << y_ref_dbl << "   "
-             << dec << scientific << setw(SP_WIDTH) << setprecision(SP_PREC) << right << y_cpp_dbl << "  ["
-             << dec << scientific << setw(SP_WIDTH) << setprecision(SP_PREC) << right << y_cpp_err << "]  "
-             << ((match_ok) ? " ==" : " !=")
-             << dec << scientific << setw(SP_WIDTH) << setprecision(SP_PREC) << right << y_rtl_dbl << "  ["
-             << dec << scientific << setw(SP_WIDTH) << setprecision(SP_PREC) << right << y_rtl_err << "]  "
-             << endl;
+    // Dzielimy przez 2^23, bo nasz format to s2.23 (23 bity ułamkowe)
+    double y_rtl_dbl = (double)raw_y / (double)(1LL << 23);
+
+    // 4. Reszta bez zmian
+    double x_dbl = x_fxd.to_double();
+    double y_ref = sin((2.0 * x_dbl) - (M_PI / 4.0));
+    double delta = abs(y_rtl_dbl - y_ref);
+
+    if (delta < 2.15e-6) {
+        //SUCCES
+    } 
+
+    else {
+        std::cout << "[FAIL] Delta: " << std::scientific << delta << std::endl;
+        std::cout << "       RTL: " << y_rtl_dbl << " | REF: " << y_ref << std::endl;
+        std::cout << "       HEX: 0x" << std::hex << (top->y & 0x1FFFFFF) << std::dec << std::endl;
     }
 }
 

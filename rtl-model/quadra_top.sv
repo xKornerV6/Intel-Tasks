@@ -67,6 +67,6 @@ module quadra_top
     end
 
     // Ważne: y_dv musi być zgrane z wyjściem 'y'
-    assign y_dv = dv_p1;
+    assign y_dv = dv_p0;
 
 endmodule

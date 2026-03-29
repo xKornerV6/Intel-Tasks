@@ -29,7 +29,7 @@ VL_MODULE(Vquadra_top) {
     VL_IN8(x_dv,0,0);
     VL_OUT8(y_dv,0,0);
     VL_IN(x,23,0);
-    VL_OUT(y,23,0);
+    VL_OUT(y,24,0);
     
     // LOCAL SIGNALS
     // Internals; generally not touched by application code

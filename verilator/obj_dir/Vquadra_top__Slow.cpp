@@ -44,7 +44,7 @@ void Vquadra_top::_settle__TOP__2(Vquadra_top__Syms* __restrict vlSymsp) {
     vlTOPp->__Vtableidx3 = (0x7fU & (vlTOPp->x >> 0x11U));
     vlTOPp->quadra_top__DOT__c_lut = vlTOPp->__Vtable3_quadra_top__DOT__c_lut
         [vlTOPp->__Vtableidx3];
-    vlTOPp->y_dv = vlTOPp->quadra_top__DOT__dv_p1;
+    vlTOPp->y_dv = vlTOPp->quadra_top__DOT__dv_p0;
 }
 
 void Vquadra_top::_eval_initial(Vquadra_top__Syms* __restrict vlSymsp) {
@@ -78,7 +78,7 @@ void Vquadra_top::_ctor_var_reset() {
     rst_b = VL_RAND_RESET_I(1);
     x = VL_RAND_RESET_I(24);
     x_dv = VL_RAND_RESET_I(1);
-    y = VL_RAND_RESET_I(24);
+    y = VL_RAND_RESET_I(25);
     y_dv = VL_RAND_RESET_I(1);
     quadra_top__DOT__dv_p0 = VL_RAND_RESET_I(1);
     quadra_top__DOT__dv_p1 = VL_RAND_RESET_I(1);

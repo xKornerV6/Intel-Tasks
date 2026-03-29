@@ -33,7 +33,7 @@ VM_PREFIX = Vquadra_top
 VM_MODPREFIX = Vquadra_top
 # User CFLAGS (from -CFLAGS on Verilator command line)
 VM_USER_CFLAGS = \
-	-std=c++17 -I/home/user/verilator/../ac_types/include -I/home/user/verilator/../c++-model \
+	-std=c++17 -I/home/user/Intel_Tasks/verilator/../ac_types/include -I/home/user/Intel_Tasks/verilator/../c++-model \
 
 # User LDLIBS (from -LDFLAGS on Verilator command line)
 VM_USER_LDLIBS = \
@@ -46,7 +46,7 @@ VM_USER_CLASSES = \
 # User .cpp directories (from .cpp's on Verilator command line)
 VM_USER_DIR = \
 	. \
-	/home/user/verilator/../c++-model \
+	/home/user/Intel_Tasks/verilator/../c++-model \
 
 
 ### Default rules...
@@ -58,7 +58,7 @@ include $(VERILATOR_ROOT)/include/verilated.mk
 ### Executable rules... (from --exe)
 VPATH += $(VM_USER_DIR)
 
-Quadra.o: /home/user/verilator/../c++-model/Quadra.cpp
+Quadra.o: /home/user/Intel_Tasks/verilator/../c++-model/Quadra.cpp
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 sim_main.o: sim_main.cpp
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
