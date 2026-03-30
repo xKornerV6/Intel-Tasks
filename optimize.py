@@ -1,7 +1,5 @@
 import math
 
-print("--- OBLICZANIE SZEROKOŚCI BITOWYCH METODĄ MATEMATYCZNĄ ---")
-
 # Error define
 MAX_ERR = 2.15e-6
 QUANT_BUDGET = MAX_ERR / 2.0
@@ -20,6 +18,6 @@ bits_a = math.ceil(-math.log2(eps_a))
 bits_b = math.ceil(-math.log2(eps_b))
 bits_c = math.ceil(-math.log2(eps_c)+1)
 
-print(f"Minimalne bity ułamkowe (A_F): {bits_a}")
-print(f"Minimalne bity ułamkowe (B_F): {bits_b}")
-print(f"Minimalne bity ułamkowe (C_F): {bits_c}")
+print(f"Optimized (A_F): {bits_a}")
+print(f"Optimized (B_F): {bits_b}")
+print(f"Optimized (C_F): {bits_c}")

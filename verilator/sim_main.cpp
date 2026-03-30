@@ -75,17 +75,15 @@ inline void checkOutput(Vquadra_top* top, std::deque<x_fxd_t>& lat_fifo)
     if (top->y_dv == 0 || lat_fifo.empty()) return;
     x_fxd_t x_fxd = lat_fifo.front(); lat_fifo.pop_front();
 
-    int32_t raw_y = top->y & 0x1FFFFFF; // Bierzemy tylko 25 bitów
+    int32_t raw_y = top->y & 0x1FFFFFF; 
 
-    // Naprawa znaku (Sign Extension dla 25 bitów)
+    // Sign extension for 25
     if (raw_y & (1 << 24)) {
-        raw_y |= 0xFF000000; // Jeśli 25. bit to 1, wypełnij górę jedynkami
+        raw_y |= 0xFF000000; 
     }
 
-    // Dzielimy przez 2^23, bo nasz format to s2.23 (23 bity ułamkowe)
+    // Divide by 2^23
     double y_rtl_dbl = (double)raw_y / (double)(1LL << 23);
-
-    // 4. Reszta bez zmian
     double x_dbl = x_fxd.to_double();
     double y_ref = sin((2.0 * x_dbl) - (M_PI / 4.0));
     double delta = abs(y_rtl_dbl - y_ref);
